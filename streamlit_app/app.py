@@ -22,16 +22,27 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS for Telegram-like styling
+# Custom CSS for Telegram Dark Theme
 st.markdown("""
     <style>
-    /* Telegram-inspired theme with rounded corners and clean design */
+    /* Telegram Dark Theme with red accent color */
+
+    /* Global dark background */
+    .stApp {
+        background-color: #0e1621;
+    }
+
+    /* Main content area */
+    .main .block-container {
+        background-color: #0e1621;
+        color: #ffffff;
+    }
 
     /* Main header */
     .main-header {
         font-size: 2rem;
         font-weight: 600;
-        color: #1E88E5;
+        color: #d5443e;
         margin-bottom: 0.5rem;
         letter-spacing: -0.5px;
     }
@@ -39,132 +50,224 @@ st.markdown("""
     /* Subheader */
     .sub-header {
         font-size: 1rem;
-        color: #8e8e93;
+        color: #8b95a1;
         margin-bottom: 2rem;
         font-weight: 400;
     }
 
-    /* Section headers - Telegram style with subtle background */
+    /* Section headers - Telegram dark style */
     .section-header {
         font-size: 1.25rem;
         font-weight: 600;
-        color: #000;
+        color: #ffffff;
         margin-top: 1.5rem;
         margin-bottom: 1rem;
         padding: 0.75rem 1rem;
-        background-color: #f7f7f7;
+        background-color: #1c2733;
         border-radius: 12px;
-        border-left: 3px solid #1E88E5;
+        border-left: 3px solid #d5443e;
     }
 
-    /* Buttons - Telegram rounded style */
+    /* Buttons - Telegram dark rounded style */
     .stButton>button {
         width: 100%;
-        background-color: #1E88E5;
+        background-color: #d5443e;
         color: white;
         font-weight: 500;
         padding: 0.625rem 1rem;
         border-radius: 10px;
         border: none;
         transition: all 0.2s ease;
-        box-shadow: 0 2px 4px rgba(30, 136, 229, 0.2);
+        box-shadow: 0 2px 8px rgba(213, 68, 62, 0.3);
     }
 
     .stButton>button:hover {
-        background-color: #1565C0;
-        box-shadow: 0 4px 8px rgba(30, 136, 229, 0.3);
+        background-color: #c13932;
+        box-shadow: 0 4px 12px rgba(213, 68, 62, 0.4);
         transform: translateY(-1px);
     }
 
     .stButton>button:active {
         transform: translateY(0);
-        box-shadow: 0 2px 4px rgba(30, 136, 229, 0.2);
+        box-shadow: 0 2px 8px rgba(213, 68, 62, 0.3);
     }
 
-    /* Input fields - Telegram rounded style */
+    .stButton>button:disabled {
+        background-color: #2b3845;
+        color: #8b95a1;
+        box-shadow: none;
+    }
+
+    /* Input fields - Telegram dark style */
     .stTextInput>div>div>input,
     .stNumberInput>div>div>input,
-    .stSelectbox>div>div>select {
+    .stSelectbox>div>div>select,
+    .stTextArea>div>div>textarea {
+        background-color: #1c2733;
+        color: #ffffff;
         border-radius: 10px;
-        border: 1px solid #e5e5ea;
+        border: 1px solid #2b3845;
         padding: 0.625rem 0.875rem;
-        transition: border-color 0.2s ease;
+        transition: all 0.2s ease;
     }
 
     .stTextInput>div>div>input:focus,
     .stNumberInput>div>div>input:focus,
-    .stSelectbox>div>div>select:focus {
-        border-color: #1E88E5;
-        box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+    .stSelectbox>div>div>select:focus,
+    .stTextArea>div>div>textarea:focus {
+        border-color: #d5443e;
+        box-shadow: 0 0 0 3px rgba(213, 68, 62, 0.15);
+        background-color: #212d3a;
     }
 
-    /* Expanders - Telegram card style */
+    /* Labels - light text for dark theme */
+    .stTextInput label,
+    .stNumberInput label,
+    .stSelectbox label,
+    .stSlider label,
+    .stCheckbox label,
+    .stTextArea label {
+        color: #8b95a1 !important;
+        font-weight: 500;
+    }
+
+    /* Expanders - Telegram dark card style */
     .streamlit-expanderHeader {
-        background-color: #f7f7f7;
+        background-color: #1c2733;
         border-radius: 10px;
         font-weight: 500;
         padding: 0.75rem 1rem;
-        border: 1px solid #e5e5ea;
+        border: 1px solid #2b3845;
+        color: #ffffff;
     }
 
     .streamlit-expanderHeader:hover {
-        background-color: #efefef;
-        border-color: #1E88E5;
+        background-color: #212d3a;
+        border-color: #d5443e;
     }
 
-    /* Info boxes - Telegram message style */
+    /* Info boxes - Telegram dark message style */
     .stAlert {
         border-radius: 12px;
         border-left: 3px solid;
         padding: 1rem 1.25rem;
+        background-color: #1c2733;
+        color: #ffffff;
     }
 
-    /* Tabs - Telegram style */
+    /* Tabs - Telegram dark style */
     .stTabs [data-baseweb="tab-list"] {
         gap: 0.5rem;
+        background-color: transparent;
     }
 
     .stTabs [data-baseweb="tab"] {
         border-radius: 10px;
         padding: 0.625rem 1.25rem;
         font-weight: 500;
-        background-color: transparent;
-        border: 1px solid transparent;
+        background-color: #1c2733;
+        border: 1px solid #2b3845;
+        color: #8b95a1;
     }
 
     .stTabs [aria-selected="true"] {
-        background-color: #1E88E5;
+        background-color: #d5443e;
         color: white;
+        border-color: #d5443e;
     }
 
-    /* Sidebar - Telegram style */
+    /* Sidebar - Telegram dark style */
     [data-testid="stSidebar"] {
-        background-color: #f7f7f7;
-        border-right: 1px solid #e5e5ea;
+        background-color: #17212b;
+        border-right: 1px solid #2b3845;
+    }
+
+    [data-testid="stSidebar"] * {
+        color: #ffffff;
+    }
+
+    /* Sidebar markdown */
+    [data-testid="stSidebar"] .element-container {
+        color: #8b95a1;
     }
 
     /* Download button */
     .stDownloadButton>button {
-        background-color: #34c759;
+        background-color: #4eae4e;
         border-radius: 10px;
         font-weight: 500;
         padding: 0.625rem 1rem;
-        box-shadow: 0 2px 4px rgba(52, 199, 89, 0.2);
+        box-shadow: 0 2px 8px rgba(78, 174, 78, 0.3);
     }
 
     .stDownloadButton>button:hover {
-        background-color: #30b350;
-        box-shadow: 0 4px 8px rgba(52, 199, 89, 0.3);
+        background-color: #45a045;
+        box-shadow: 0 4px 12px rgba(78, 174, 78, 0.4);
     }
 
-    /* Code blocks - rounded corners */
+    /* Code blocks - dark with red accent */
     .stCodeBlock {
         border-radius: 12px;
+        background-color: #1c2733;
     }
 
-    /* Sliders - Telegram style */
+    /* Sliders - red accent */
     .stSlider>div>div>div>div {
-        background-color: #1E88E5;
+        background-color: #d5443e;
+    }
+
+    /* Checkbox */
+    .stCheckbox {
+        color: #ffffff;
+    }
+
+    /* Select dropdowns */
+    [data-baseweb="select"] > div {
+        background-color: #1c2733;
+        border-color: #2b3845;
+    }
+
+    /* Markdown text */
+    .stMarkdown {
+        color: #ffffff;
+    }
+
+    /* Headers */
+    h1, h2, h3, h4, h5, h6 {
+        color: #ffffff;
+    }
+
+    /* Dividers */
+    hr {
+        border-color: #2b3845;
+    }
+
+    /* Footer */
+    footer {
+        color: #8b95a1;
+    }
+
+    /* Success messages */
+    .stSuccess {
+        background-color: #1c3b2e;
+        color: #4eae4e;
+    }
+
+    /* Error messages */
+    .stError {
+        background-color: #3b1c1c;
+        color: #d5443e;
+    }
+
+    /* Info messages */
+    .stInfo {
+        background-color: #1c2733;
+        color: #8b95a1;
+    }
+
+    /* Spinner */
+    .stSpinner > div {
+        border-top-color: #d5443e;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -175,7 +278,11 @@ st.markdown('<div class="sub-header">Build training configurations for computer 
 
 # Sidebar - Navigation and Info
 with st.sidebar:
-    st.image("https://www.databricks.com/wp-content/uploads/2021/06/db-nav-logo.svg", width=200)
+    # Try to display Databricks logo, fallback to text if image fails
+    try:
+        st.image("https://docs.databricks.com/en/_images/databricks-logo.svg", width=200)
+    except:
+        st.markdown("### Databricks")
     st.markdown("---")
 
     st.markdown("### Phase 1 MVP")
@@ -313,7 +420,7 @@ output:
 # Footer
 st.markdown("---")
 st.markdown("""
-<div style='text-align: center; color: #666; padding: 2rem 0;'>
+<div style='text-align: center; color: #8b95a1; padding: 2rem 0;'>
     <p>Databricks CV Accelerator | Phase 1 MVP</p>
     <p style='font-size: 0.9rem;'>Built with Streamlit • Powered by Databricks</p>
 </div>
