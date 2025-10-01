@@ -22,39 +22,149 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS for better styling
+# Custom CSS for Telegram-like styling
 st.markdown("""
     <style>
+    /* Telegram-inspired theme with rounded corners and clean design */
+
+    /* Main header */
     .main-header {
-        font-size: 2.5rem;
-        font-weight: 700;
+        font-size: 2rem;
+        font-weight: 600;
         color: #1E88E5;
         margin-bottom: 0.5rem;
+        letter-spacing: -0.5px;
     }
+
+    /* Subheader */
     .sub-header {
-        font-size: 1.1rem;
-        color: #666;
+        font-size: 1rem;
+        color: #8e8e93;
         margin-bottom: 2rem;
+        font-weight: 400;
     }
+
+    /* Section headers - Telegram style with subtle background */
     .section-header {
-        font-size: 1.5rem;
+        font-size: 1.25rem;
         font-weight: 600;
-        color: #333;
+        color: #000;
         margin-top: 1.5rem;
         margin-bottom: 1rem;
-        border-bottom: 2px solid #1E88E5;
-        padding-bottom: 0.5rem;
+        padding: 0.75rem 1rem;
+        background-color: #f7f7f7;
+        border-radius: 12px;
+        border-left: 3px solid #1E88E5;
     }
+
+    /* Buttons - Telegram rounded style */
     .stButton>button {
         width: 100%;
         background-color: #1E88E5;
         color: white;
-        font-weight: 600;
-        padding: 0.75rem 1rem;
-        border-radius: 0.5rem;
+        font-weight: 500;
+        padding: 0.625rem 1rem;
+        border-radius: 10px;
+        border: none;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 4px rgba(30, 136, 229, 0.2);
     }
+
     .stButton>button:hover {
         background-color: #1565C0;
+        box-shadow: 0 4px 8px rgba(30, 136, 229, 0.3);
+        transform: translateY(-1px);
+    }
+
+    .stButton>button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(30, 136, 229, 0.2);
+    }
+
+    /* Input fields - Telegram rounded style */
+    .stTextInput>div>div>input,
+    .stNumberInput>div>div>input,
+    .stSelectbox>div>div>select {
+        border-radius: 10px;
+        border: 1px solid #e5e5ea;
+        padding: 0.625rem 0.875rem;
+        transition: border-color 0.2s ease;
+    }
+
+    .stTextInput>div>div>input:focus,
+    .stNumberInput>div>div>input:focus,
+    .stSelectbox>div>div>select:focus {
+        border-color: #1E88E5;
+        box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+    }
+
+    /* Expanders - Telegram card style */
+    .streamlit-expanderHeader {
+        background-color: #f7f7f7;
+        border-radius: 10px;
+        font-weight: 500;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e5e5ea;
+    }
+
+    .streamlit-expanderHeader:hover {
+        background-color: #efefef;
+        border-color: #1E88E5;
+    }
+
+    /* Info boxes - Telegram message style */
+    .stAlert {
+        border-radius: 12px;
+        border-left: 3px solid;
+        padding: 1rem 1.25rem;
+    }
+
+    /* Tabs - Telegram style */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 0.5rem;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        border-radius: 10px;
+        padding: 0.625rem 1.25rem;
+        font-weight: 500;
+        background-color: transparent;
+        border: 1px solid transparent;
+    }
+
+    .stTabs [aria-selected="true"] {
+        background-color: #1E88E5;
+        color: white;
+    }
+
+    /* Sidebar - Telegram style */
+    [data-testid="stSidebar"] {
+        background-color: #f7f7f7;
+        border-right: 1px solid #e5e5ea;
+    }
+
+    /* Download button */
+    .stDownloadButton>button {
+        background-color: #34c759;
+        border-radius: 10px;
+        font-weight: 500;
+        padding: 0.625rem 1rem;
+        box-shadow: 0 2px 4px rgba(52, 199, 89, 0.2);
+    }
+
+    .stDownloadButton>button:hover {
+        background-color: #30b350;
+        box-shadow: 0 4px 8px rgba(52, 199, 89, 0.3);
+    }
+
+    /* Code blocks - rounded corners */
+    .stCodeBlock {
+        border-radius: 12px;
+    }
+
+    /* Sliders - Telegram style */
+    .stSlider>div>div>div>div {
+        background-color: #1E88E5;
     }
     </style>
 """, unsafe_allow_html=True)
