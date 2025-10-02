@@ -1,5 +1,5 @@
 # Streamlit App Requirements for Databricks CV Accelerator
-# Phase 1 MVP - Local Development
+# Version 0.1.0 - Local Development
 
 # Core UI Framework
 streamlit>=1.31.0
@@ -7,11 +7,11 @@ streamlit>=1.31.0
 # YAML Processing
 pyyaml>=6.0
 
-# Databricks Integration (Phase 2 - included for future)
+# Databricks Integration (v0.2.0 - included for future)
 databricks-sdk>=0.28.0
 databricks-sql-connector>=3.0.0
 
-# Database (Phase 2 - Lakebase)
+# Database (v0.2.0 - Lakebase)
 # psycopg[binary]>=3.1.0
 
 # Utilities

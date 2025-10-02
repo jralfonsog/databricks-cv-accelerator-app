@@ -285,7 +285,7 @@ with st.sidebar:
         st.markdown("### Databricks")
     st.markdown("---")
 
-    st.markdown("### Phase 1 MVP")
+    st.markdown("### Version 0.1.0")
     st.info("""
     **Current Features:**
     - Object Detection configs
@@ -293,7 +293,7 @@ with st.sidebar:
     - Full parameter configuration
     - YAML preview & validation
 
-    **Coming Soon (Phase 2):**
+    **Coming Soon:**
     - Save/Load configurations
     - Job deployment
     - History tracking
@@ -345,7 +345,7 @@ with tab1:
 
     with col3:
         if st.button("Deploy Job (Coming Soon)", key="deploy", disabled=True):
-            st.info("Job deployment will be available in Phase 2")
+            st.info("Job deployment will be available in a future release")
 
 with tab2:
     st.markdown("## YAML Configuration Preview")
@@ -421,7 +421,7 @@ output:
 st.markdown("---")
 st.markdown("""
 <div style='text-align: center; color: #8b95a1; padding: 2rem 0;'>
-    <p>Databricks CV Accelerator | Phase 1 MVP</p>
+    <p>Databricks CV Accelerator | Version 0.1.0</p>
     <p style='font-size: 0.9rem;'>Built with Streamlit • Powered by Databricks</p>
 </div>
 """, unsafe_allow_html=True)

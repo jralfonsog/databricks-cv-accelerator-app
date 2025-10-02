@@ -1,4 +1,4 @@
-# Quick Start Guide - Phase 1 MVP
+# Quick Start Guide - Version 0.1.0
 
 ## 🚀 Running the App
 
@@ -114,12 +114,12 @@ streamlit run app.py --server.port 8502
 
 ---
 
-## 🚧 Phase 1 Limitations
+## 🚧 Current Limitations (v0.1.0)
 
 - ⚠️ No persistence (refresh loses changes)
 - ⚠️ Detection task only (classification/segmentation coming)
 - ⚠️ No job deployment yet
-- ⚠️ Can't save/load configs (Phase 2: Lakebase)
+- ⚠️ Can't save/load configs (coming in v0.2.0 with Lakebase)
 
 ---
 
@@ -133,7 +133,7 @@ See `README.md` for complete documentation including:
 
 ---
 
-## 🎉 Phase 2 Preview
+## 🎉 Version 0.2.0 Preview
 
 Coming soon:
 - 💾 Save/load configurations (Lakebase)
