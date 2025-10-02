@@ -1,6 +1,6 @@
 # Databricks CV Accelerator - Streamlit Configuration App
 
-## Phase 1 MVP: Configuration Builder
+## Version 0.1.0: Configuration Builder
 
 A Streamlit-based web application for building training configurations for the Databricks CV Accelerator framework. This replaces manual YAML editing with an intuitive form-based interface.
 
@@ -8,7 +8,7 @@ A Streamlit-based web application for building training configurations for the D
 
 ## Features
 
-### Phase 1 (Current)
+### Current Release (v0.1.0)
 - ✅ **Object Detection Configuration**: Support for DETR and YOLOS models
 - ✅ **Interactive Form Builder**: All 5 configuration sections (model, data, training, mlflow, output)
 - ✅ **Real-time YAML Preview**: Live preview with syntax highlighting
@@ -16,13 +16,13 @@ A Streamlit-based web application for building training configurations for the D
 - ✅ **Export**: Download generated YAML files
 - ✅ **In-memory State**: Session-based configuration management
 
-### Phase 2 (Coming Soon)
+### Future Releases
 - 🔄 **Lakebase Integration**: Save/load configurations
 - 🔄 **Job Deployment**: One-click Databricks job creation
 - 🔄 **History Tracking**: View past deployments and configs
 - 🔄 **Multiple Task Types**: Classification and segmentation support
 
-### Phase 3 (Future)
+### Planned Features
 - 🔮 **Collaborative Features**: Share configs with team
 - 🔮 **Model Leaderboards**: Compare experiment results
 - 🔮 **Advanced Branching**: Config versioning and A/B testing
@@ -289,7 +289,7 @@ Max Epochs: 50
 
 ---
 
-## Known Limitations (Phase 1)
+## Known Limitations (v0.1.0)
 
 - ❌ No persistence (configurations lost on page refresh)
 - ❌ No job deployment (manual notebook execution still required)
@@ -297,7 +297,7 @@ Max Epochs: 50
 - ❌ No multi-user support
 - ❌ No configuration history
 
-These will be addressed in Phase 2 with Lakebase integration.
+These will be addressed in future releases with Lakebase integration.
 
 ---
 
@@ -333,18 +333,18 @@ For issues or questions:
 
 ## Roadmap
 
-### Phase 1 ✅ (Current)
+### Version 0.1.0 ✅ (Current)
 - Basic UI with detection configs
 - YAML generation
 - Form validation
 
-### Phase 2 🔄 (Next)
+### Version 0.2.0 🔄 (Planned)
 - Lakebase integration for persistence
 - Job deployment via Databricks SDK
 - Configuration history
 - Multiple task types
 
-### Phase 3 🔮 (Future)
+### Version 0.3.0+ 🔮 (Future)
 - Team collaboration features
 - Model leaderboards
 - Advanced branching
@@ -352,6 +352,6 @@ For issues or questions:
 
 ---
 
-**Version**: Phase 1 MVP
+**Version**: 0.1.0
 **Last Updated**: October 1, 2025
 **Status**: Development - Ready for testing
